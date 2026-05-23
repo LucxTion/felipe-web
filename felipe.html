@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Felipe 🐾</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f2f2f2;
+    overflow-x:hidden;
+    color:#333;
+}
+
+/* FONDO */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    background:
+    linear-gradient(to bottom,#e8e8e8,#ffffff);
+}
+
+/* HUELLAS */
+
+.paw{
+    position:absolute;
+    font-size:28px;
+    opacity:0.07;
+    animation:float linear infinite;
+}
+
+/* NAVBAR */
+
+nav{
+
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    z-index:999;
+    border-bottom:1px solid #ddd;
+
+}
+
+.logo{
+
+    font-size:2rem;
+    font-weight:bold;
+    color:#666;
+    letter-spacing:4px;
+
+}
+
+nav ul{
+
+    display:flex;
+    list-style:none;
+    gap:35px;
+
+}
+
+nav ul li a{
+
+    text-decoration:none;
+    color:#666;
+    transition:0.3s;
+
+}
+
+nav ul li a:hover{
+
+    color:#999;
+
+}
+
+/* HERO */
+
+.hero{
+
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+}
+
+.hero-content{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+
+}
+
+.cat-box{
+
+    width:320px;
+    height:320px;
+    border-radius:40px;
+    background:linear-gradient(to bottom,#d6d6d6,#ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+
+}
+
+.cat{
+
+    font-size:180px;
+    animation:bounce 2s infinite;
+
+}
+
+.text-area{
+
+    max-width:650px;
+
+}
+
+.text-area h1{
+
+    font-size:5rem;
+    color:#555;
+
+}
+
+.text-area p{
+
+    margin-top:20px;
+    line-height:1.9;
+    color:#666;
+    font-size:1.2rem;
+
+}
+
+.btn{
+
+    margin-top:35px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#808080;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:1rem;
+
+}
+
+.btn:hover{
+
+    transform:scale(1.08);
+    background:#999;
+
+}
+
+/* SECCIONES */
+
+section{
+
+    min-height:100vh;
+    padding:130px 10%;
+
+}
+
+.section-title{
+
+    font-size:3rem;
+    color:#555;
+    margin-bottom:40px;
+
+}
+
+.card{
+
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+}
+
+/* INTRODUCCION */
+
+.intro-text{
+
+    line-height:2;
+    color:#555;
+    font-size:1.15rem;
+
+}
+
+/* GALERIA */
+
+.gallery{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+
+}
+
+.photo{
+
+    height:250px;
+    border-radius:25px;
+    background:linear-gradient(to bottom,#d9d9d9,#ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:90px;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,0.08);
+
+}
+
+.photo:hover{
+
+    transform:translateY(-10px);
+
+}
+
+/* INSTAGRAM */
+
+.instagram{
+
+    text-align:center;
+
+}
+
+.insta-btn{
+
+    margin-top:30px;
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    background:#E1306C;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:1rem;
+
+}
+
+.insta-btn:hover{
+
+    transform:scale(1.1);
+
+}
+
+/* POSTS */
+
+textarea{
+
+    width:100%;
+    min-height:160px;
+    background:#f3f3f3;
+    border:none;
+    border-radius:20px;
+    padding:20px;
+    resize:none;
+    color:#444;
+    font-size:1rem;
+
+}
+
+.post-btn{
+
+    margin-top:20px;
+    padding:13px 30px;
+    border:none;
+    border-radius:40px;
+    background:#777;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+
+}
+
+.post-btn:hover{
+
+    background:#999;
+
+}
+
+.posts{
+
+    margin-top:30px;
+
+}
+
+.post{
+
+    background:#fafafa;
+    border-left:6px solid #999;
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:20px;
+    animation:fade 0.5s;
+
+}
+
+/* FOOTER */
+
+footer{
+
+    text-align:center;
+    padding:40px;
+    background:#f8f8f8;
+    color:#888;
+
+}
+
+/* ANIMACIONES */
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(100vh);
+    }
+
+    to{
+        transform:translateY(-100px);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        FELIPE 🐾
+    </div>
+
+    <ul>
+
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#posts">Posts</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- INICIO -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <div class="cat-box">
+            <div class="cat">🐱</div>
+        </div>
+
+        <div class="text-area">
+
+            <h1>
+                Felipe
+            </h1>
+
+            <p>
+
+                Felipe es un gatito gris y blanco lleno de tranquilidad, curiosidad y personalidad.  
+                Esta página fue creada para compartir momentos, recuerdos y pequeñas historias sobre él, mostrando cómo un gato puede convertirse en parte importante de la vida de alguien. 🐾
+
+            </p>
+
+            <button class="btn" onclick="goSection()">
+                Conocer a Felipe
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HISTORIA -->
+
+<section id="historia">
+
+    <h2 class="section-title">
+        La Historia de Felipe
+    </h2>
+
+    <div class="card">
+
+        <p class="intro-text">
+
+            Felipe es de esos gatos que no necesitan hacer mucho para llamar la atención.  
+            Con su pelaje gris y blanco, su mirada tranquila y su forma curiosa de observar todo a su alrededor, logra transmitir una sensación de calma y ternura muy especial. 🐾<br><br>
+
+            Más allá de ser una mascota, Felipe representa esos pequeños momentos cotidianos que terminan convirtiéndose en recuerdos importantes.  
+            Ya sea descansando tranquilamente, explorando la casa o simplemente acompañando en silencio, siempre logra hacer que el ambiente se sienta más cálido y especial.<br><br>
+
+            Esta página busca guardar y compartir parte de esos momentos, creando un pequeño espacio dedicado completamente a él.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- GALERIA -->
+
+<section id="galeria">
+
+    <h2 class="section-title">
+        Galería de Felipe
+    </h2>
+
+    <div class="gallery">
+
+        <div class="photo">🐱</div>
+        <div class="photo">🐾</div>
+        <div class="photo">😺</div>
+        <div class="photo">🛏️</div>
+
+    </div>
+
+</section>
+
+<!-- INSTAGRAM -->
+
+<section id="instagram">
+
+    <h2 class="section-title">
+        Instagram de Felipe
+    </h2>
+
+    <div class="card instagram">
+
+        <p style="
+        color:#666;
+        line-height:1.9;
+        font-size:1.1rem;
+        ">
+
+            Sigue las aventuras, fotos y momentos especiales de Felipe en Instagram. 📸🐱
+
+        </p>
+
+        <a href="https://www.instagram.com/lord.camote?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">
+
+            <button class="insta-btn">
+                Ver Instagram
+            </button>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- POSTS -->
+
+<section id="posts">
+
+    <h2 class="section-title">
+        Publicaciones
+    </h2>
+
+    <div class="card">
+
+        <p style="
+        color:#666;
+        margin-bottom:20px;
+        line-height:1.8;
+        ">
+
+            Comparte pensamientos, historias o momentos relacionados con Felipe. 🐾
+
+        </p>
+
+        <textarea
+        id="postInput"
+        placeholder="Escribe algo sobre Felipe..."></textarea>
+
+        <button class="post-btn" onclick="createPost()">
+            Publicar
+        </button>
+
+        <div class="posts" id="postsContainer"></div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Felipe 🐾 — Cada gato tiene una historia especial.
+
+</footer>
+
+<script>
+
+/* HUELLITAS */
+
+const bg = document.getElementById("background");
+
+for(let i=0;i<80;i++){
+
+    let paw = document.createElement("div");
+
+    paw.classList.add("paw");
+
+    paw.innerHTML = "🐾";
+
+    paw.style.left = Math.random()*100 + "%";
+
+    paw.style.top = Math.random()*100 + "%";
+
+    paw.style.animationDuration =
+    (5 + Math.random()*10) + "s";
+
+    paw.style.opacity = Math.random()*0.2;
+
+    bg.appendChild(paw);
+
+}
+
+/* SCROLL */
+
+function goSection(){
+
+    document.getElementById("historia")
+    .scrollIntoView({behavior:"smooth"});
+
+}
+
+/* POSTS */
+
+function createPost(){
+
+    let input = document.getElementById("postInput");
+
+    let text = input.value.trim();
+
+    if(text === "") return;
+
+    let post = document.createElement("div");
+
+    post.classList.add("post");
+
+    post.innerHTML = `
+
+        <h3 style="color:#666;">
+            Visitante 🐱
+        </h3>
+
+        <p style="
+        margin-top:10px;
+        color:#555;
+        line-height:1.8;
+        ">
+
+            ${text}
+
+        </p>
+
+    `;
+
+    document.getElementById("postsContainer")
+    .prepend(post);
+
+    input.value = "";
+
+}
+
+</script>
+
+</body>
+</html>
